@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-11-28
+
 ### Changed
 
 - **Bundles image-forge v0.32.0.** The change in that release is the CLI's
