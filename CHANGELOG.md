@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- **Bundles image-forge v0.32.0.** The change in that release is the CLI's
+  MCP server (`image-forge mcp`), which now speaks both eras of the MCP
+  protocol; the `serve` loop this app drives, the catalog and the renders are
+  unchanged. See the CLI's CHANGELOG.
+
 ## [0.14.0] - 2026-11-13
 
 ### Changed
