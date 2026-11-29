@@ -5,6 +5,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Bundles image-forge v0.33.0.** What this app shows changes in one place:
+  the render's progress. The bar used to fall back toward the start after
+  sampling, while the image was decoded, and the status read like
+  `step 140/140` for an 8-step render; it now only rises, and the status
+  names the phase (`step 5/20`, `hires step 3/10`, `decoding the image`).
+  The rest of that release is the CLI's MCP server, which this app does not
+  use. See the CLI's CHANGELOG.
+
 ## [0.14.1] - 2026-11-28
 
 ### Changed
