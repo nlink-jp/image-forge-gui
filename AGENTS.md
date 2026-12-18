@@ -32,7 +32,8 @@ Sources/ImageForgeGUI/
   GalleryView.swift    library switcher header + LazyVGrid thumbnails +
                        selection InspectorBar + context menu + lightbox
   ManageModelsView.swift  Manage Models window (ADR-0001): Installed (Remove→rm --purge)
-                       + Available (Install→pull, live progress, NSFW opt-in confirm)
+                       + Available (Install→pull, live progress, NSFW opt-in confirm);
+                       both rows show a LoRA's trigger_words (`triggerLine`)
   MaskEditor.swift     inpaint (#4): pure MaskDrawing.renderPNG (same-size grayscale,
                        white=regenerate; unit-tested) + MaskCanvasView (brush/erase overlay)
   AppModel.swift       @MainActor ObservableObject: ServeClient owner, models,

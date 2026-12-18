@@ -111,6 +111,7 @@ struct ManageModelsView: View {
                     }
                     if m.isMissing { badge("missing files", color: .red) }
                 }
+                triggerText(m.triggerLine)
                 // A registered model whose weights are gone stays listed here (so it
                 // can be seen and removed) but is kept out of the Composer's pickers.
                 // Name the files and the fix rather than leaving a bare badge.
@@ -149,6 +150,7 @@ struct ManageModelsView: View {
                         Text(lic).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                     }
                 }
+                triggerText(e.triggerLine)
                 if let notes = e.notes, !notes.isEmpty {
                     Text(notes).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
                 }
@@ -195,6 +197,18 @@ struct ManageModelsView: View {
     }
 
     // MARK: - Small helpers
+
+    /// A LoRA's trigger words, selectable so they can be copied into a prompt.
+    /// A LoRA without them loads but does nothing, so this is shown both before
+    /// install and once installed. Renders nothing when there are none.
+    @ViewBuilder private func triggerText(_ line: String?) -> some View {
+        if let line {
+            Text(line)
+                .font(.caption2.monospaced()).foregroundStyle(.secondary)
+                .textSelection(.enabled)
+                .lineLimit(2)
+        }
+    }
 
     private func badge(_ text: String, color: Color = .secondary) -> some View {
         Text(text)

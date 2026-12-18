@@ -73,4 +73,34 @@ final class TriggerWordsTests: XCTestCase {
             ["mythp0rt"])
         XCTAssertEqual(AppModel.combinedTriggerWords(forLoRAs: [], models: loras), [])
     }
+
+    // MARK: - Manage Models
+
+    /// The catalog lists a LoRA's trigger words before install (json:
+    /// trigger_words in `models list --catalog --json`).
+    func testCatalogEntryDecodesTriggerWords() throws {
+        let json = """
+        [{"name":"fusal-style-qwen-image","arch":"qwen-image","kind":"lora",
+          "trigger_words":["fusal style."]},
+         {"name":"lcm-lora-sdxl","arch":"sdxl","kind":"lora"}]
+        """.data(using: .utf8)!
+        let entries = try CatalogEntry.decodeCatalog(from: json)
+        XCTAssertEqual(entries[0].triggerWords, ["fusal style."])
+        XCTAssertEqual(entries[0].triggerLine, "trigger: fusal style.")
+        XCTAssertNil(entries[1].triggerWords)
+        XCTAssertNil(entries[1].triggerLine, "no triggers → no line")
+    }
+
+    func testInstalledModelTriggerLine() {
+        XCTAssertEqual(loras[1].triggerLine, "trigger: genba_neko, chibi")
+        XCTAssertNil(loras[2].triggerLine)
+    }
+
+    /// Blank entries are dropped, and a list of only blanks shows nothing.
+    func testTriggerLineTextDropsBlanks() {
+        XCTAssertEqual(triggerLineText(["pov", " ", "on couch"]), "trigger: pov, on couch")
+        XCTAssertNil(triggerLineText(["", "  "]))
+        XCTAssertNil(triggerLineText([]))
+        XCTAssertNil(triggerLineText(nil))
+    }
 }

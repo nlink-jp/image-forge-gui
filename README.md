@@ -61,7 +61,9 @@ macOS 14+ (Apple silicon).
   confirmation before installing. Each row has a **compass/Safari button that opens
   the model's source page** — its Civitai model page or Hugging Face repo — so you
   can read the model card without searching for it (the URL comes from the CLI's
-  `page_url`). A model whose weight files are gone is flagged **missing files**
+  `page_url`). A LoRA's **trigger words** are listed on its row, both in the
+  catalog and once installed, as selectable text you can copy into a prompt —
+  so you know what a LoRA needs before you install it. A model whose weight files are gone is flagged **missing files**
   here, with the absent paths and the fix — it stays listed so you can see and
   remove it, but it is kept out of the Composer's pickers (see below).
 - **Models that can't load are never offered.** If you point image-forge's

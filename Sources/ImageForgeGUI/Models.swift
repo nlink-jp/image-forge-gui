@@ -138,6 +138,9 @@ struct ModelInfo: Codable, Identifiable, Equatable {
         return a
     }
 
+    /// The "trigger: …" line Manage Models shows, or nil when there are none.
+    var triggerLine: String? { triggerLineText(triggerWords) }
+
     /// True for a base diffusion model (an empty/absent `kind`) — the Composer's
     /// model picker offers these only. The rest are auxiliary kinds (ADR-0006).
     var isDiffusion: Bool { (kind ?? "").isEmpty }
@@ -182,6 +185,13 @@ struct ModelInfo: Codable, Identifiable, Equatable {
     }
 }
 
+/// "trigger: a, b" for a model's trigger words — the same wording as the
+/// Composer's LoRA rows — or nil when it has none (blanks dropped). Pure.
+func triggerLineText(_ words: [String]?) -> String? {
+    let w = (words ?? []).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+    return w.isEmpty ? nil : "trigger: " + w.joined(separator: ", ")
+}
+
 // MARK: - Catalog entry
 
 /// One curated catalog model, as emitted by `image-forge models list --catalog
@@ -201,6 +211,9 @@ struct CatalogEntry: Codable, Identifiable, Equatable {
     var installed: Bool?
     var notes: String?
     var licenseFlags: [String]? // json: license_flags
+    /// Prompt tokens that activate a LoRA (json: trigger_words). Shown before
+    /// install so the user knows what the LoRA needs in the prompt.
+    var triggerWords: [String]?
     /// The model's source web page — its Civitai model page or Hugging Face repo
     /// (json: page_url). Used for an "open model page" link.
     var pageURL: String?
@@ -212,6 +225,9 @@ struct CatalogEntry: Codable, Identifiable, Equatable {
         guard let s = pageURL, !s.isEmpty else { return nil }
         return URL(string: s)
     }
+
+    /// The "trigger: …" line Manage Models shows, or nil when there are none.
+    var triggerLine: String? { triggerLineText(triggerWords) }
 
     /// Whether installing this entry requires the NSFW opt-in (`--allow-nsfw`).
     var requiresOptIn: Bool { needsOptIn ?? false }
@@ -239,6 +255,7 @@ struct CatalogEntry: Codable, Identifiable, Equatable {
         case needsOptIn = "needs_opt_in"
         case experimental, installed, notes
         case licenseFlags = "license_flags"
+        case triggerWords = "trigger_words"
         case pageURL = "page_url"
     }
 

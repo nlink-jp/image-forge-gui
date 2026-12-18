@@ -5,6 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **LoRA trigger words in Manage Models.** Each LoRA row — in the catalog and
+  once installed — now lists its trigger words as selectable text, so you can
+  see what a LoRA needs in the prompt before installing it. Until now they were
+  shown only in the Composer, after the LoRA was installed and picked. The
+  catalog's `trigger_words` field is now decoded.
+
 ## [0.15.0] - 2026-12-18
 
 ### Changed
