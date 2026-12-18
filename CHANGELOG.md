@@ -5,6 +5,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Bundles image-forge v0.34.0.** Manage Models now offers **Anima-Gem-2.9B**
+  (`anima-gem`), a 2.9B pure-2D anime model built on Anima. It shares the
+  encoder and VAE of the other Anima models, so with one of them installed
+  only its 5.8 GB DiT is downloaded. It is not distilled — its defaults are
+  CFG 4.5 and 28 steps, about 5.5 minutes for a 1152x896 render on an M2 Max —
+  and the weights are under CircleStone's non-commercial licence; the License
+  panel shows the terms and the attribution. See the CLI's CHANGELOG.
+
 ## [0.14.2] - 2026-11-29
 
 ### Changed
