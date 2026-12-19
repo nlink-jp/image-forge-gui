@@ -5,6 +5,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Bundles image-forge v0.35.0**, which moves its engine to a current
+  stable-diffusion.cpp. Manage Models offers the new models of that release:
+  FLUX.2 [klein] 4B and its base model (Apache-2.0), Qwen-Image-2.1 Turbo
+  (about 2 minutes where Qwen-Image-2.1 takes 20; research-only weights),
+  Z-Image base, Illustrious XL v2.0, Juggernaut XL Ragnarok, newer versions
+  of the Anima models, and two Anima LoRA updates. Older versions stay
+  installable under their names. Progress now reads `starting` and
+  `loading the model (n/m tensors)` while a model loads on its first render.
+  See the CLI's CHANGELOG.
+
 ## [0.16.0] - 2026-12-18
 
 ### Added
