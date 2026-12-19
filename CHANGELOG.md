@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-19
+
 ### Changed
 
 - **Bundles image-forge v0.35.0**, which moves its engine to a current
