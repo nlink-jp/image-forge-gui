@@ -5,6 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Bundles image-forge v0.35.1.** Manage Models offers `anima-gem-v3`
+  (Anima-Gem-2.9B v3), the release its author now recommends for generation;
+  the earlier versions stay installable under their names. It is flagged for
+  licence review: it merges third-party weights whose own terms the model card
+  does not state.
+
 ## [0.17.0] - 2026-12-19
 
 ### Changed
