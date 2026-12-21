@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-21
+
 ### Changed
 
 - **Bundles image-forge v0.35.1.** Manage Models offers `anima-gem-v3`
