@@ -5,6 +5,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Release archives no longer contain the absolute paths of the machine that built
+  them (`strip -S` before signing), and `make verify-release` refuses an
+  archive that does.
+
 ## [0.17.1] - 2026-12-21
 
 ### Changed

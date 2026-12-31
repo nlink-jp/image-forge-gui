@@ -67,6 +67,8 @@ build-app: build
 	@rm -rf $(APP_BUNDLE)
 	@mkdir -p $(APP_BUNDLE)/Contents/MacOS $(APP_BUNDLE)/Contents/Resources
 	@cp $(BUILD_DIR)/$(APP_NAME) $(APP_BUNDLE)/Contents/MacOS/
+	@# The debug map names every object file by its path on this machine.
+	@strip -S $(APP_BUNDLE)/Contents/MacOS/$(APP_NAME)
 	@sed 's/$${VERSION}/$(VERSION)/g; s/$${BUNDLE_ID}/$(BUNDLE_ID)/g; s/$${APP_NAME}/$(APP_NAME)/g' \
 		Info.plist > $(APP_BUNDLE)/Contents/Info.plist
 	@if [ -x "$(CLI_BIN)" ]; then \
@@ -114,6 +116,7 @@ verify-release:
 			echo "  Bundle the release build of the CLI at its tag (no -dirty, no -N-g<sha>): this app's"; \
 			echo "  behaviour is the CLI's, and a stale or development CLI would ship under this version."; exit 1; }; \
 		echo "verify-release: bundled CLI $$v"
+	@scripts/verify-build-paths.py "$(DIST_DIR)" "$(VERSION)"
 	@echo "verify-release: OK ($(VERSION) — marker present, ticket stapled, linked against SDK $(MACOS_SDK))"
 
 ## test: run tests
